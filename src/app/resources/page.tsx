@@ -69,7 +69,7 @@ export default function ResourcesPage() {
 
             // For files, use backend download endpoint
             if (resource.url) {
-                const downloadUrl = `http://localhost:3001/api/v1/resources/${resource._id}/download`;
+                const downloadUrl = `${process.env.NEXT_PUBLIC_API_URL}/resources/${resource._id}/download`;
                 console.log('Download URL:', downloadUrl);
 
                 // Create a temporary link and trigger download

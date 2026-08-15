@@ -174,7 +174,7 @@ export default function CoursePlayerPage() {
         const API_BASE = process.env.NEXT_PUBLIC_API_URL;
         try {
             const token = localStorage.getItem('token');
-            const response = await fetch(`${API_BASE}/api/v1/resources/lesson/${lessonId}`,
+            const response = await fetch(`${API_BASE}/resources/lesson/${lessonId}`,
                 { headers: token ? { Authorization: `Bearer ${token}` } : {} }
             );
             const result = await response.json();

@@ -61,7 +61,7 @@ export function ImageUpload({
             }
 
             const response = await fetch(
-                `${process.env.NEXT_PUBLIC_API_URL}/api/v1/users/upload-profile-image`,
+                `${process.env.NEXT_PUBLIC_API_URL}/users/upload-profile-image`,
                 {
                     method: 'POST',
                     body: formData,
