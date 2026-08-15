@@ -5,7 +5,7 @@ const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000';
 
 // Base query with authentication
 const baseQuery = fetchBaseQuery({
-    baseUrl: `${API_BASE_URL}/api/v1`,
+    baseUrl: `${API_BASE_URL}`,
     // Har request mein token automatically add hoga
     prepareHeaders: (headers) => {
         const token = localStorage.getItem('token');
