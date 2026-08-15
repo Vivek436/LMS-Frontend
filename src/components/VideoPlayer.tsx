@@ -251,7 +251,8 @@ export function VideoPlayer({ videoUrl, title }: VideoPlayerProps) {
     // For direct video files
     const videoSrc = videoUrl.startsWith('http')
         ? videoUrl
-        : `http://localhost:3001${videoUrl.startsWith('/') ? videoUrl : '/' + videoUrl}`;
+        : `${process.env.NEXT_PUBLIC_API_URL?.replace('/api/v1', '')}${videoUrl.startsWith('/') ? videoUrl : '/' + videoUrl
+        }`;
 
     return (
         <div

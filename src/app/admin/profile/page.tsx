@@ -70,7 +70,7 @@ function AdminProfileContent() {
         try {
             // Import and use updateInstructor or a generic updateStudent — both hit /students/:id
             const response = await fetch(
-                `${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001'}/api/v1/students/${user._id}`,
+                `${process.env.NEXT_PUBLIC_API_URL}/students/${user._id}`,
                 {
                     method: 'PATCH',
                     headers: {

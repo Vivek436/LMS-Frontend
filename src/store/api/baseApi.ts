@@ -1,10 +1,10 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001';
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL;
 
 // Base query with auth token
 const baseQuery = fetchBaseQuery({
-    baseUrl: `${API_BASE_URL}/api/v1`,
+    baseUrl: `${API_BASE_URL}`,
     prepareHeaders: (headers) => {
         const token = typeof window !== 'undefined' ? localStorage.getItem('token') : null;
         if (token && token !== 'undefined') {

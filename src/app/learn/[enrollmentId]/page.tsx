@@ -121,14 +121,14 @@ export default function CoursePlayerPage() {
     }, [sections, lessons, currentLesson]);
 
     const fetchAllLessons = async (sectionsArray: any[]) => {
-        const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001';
+        const API_BASE = process.env.NEXT_PUBLIC_API_URL;
         try {
             const lessonResponses = await Promise.all(
                 sectionsArray.map(async (section) => {
                     try {
                         const token = localStorage.getItem('token');
                         const response = await fetch(
-                            `${API_BASE}/api/v1/lessons/section/${section._id}`,
+                            `${API_BASE}/lessons/section/${section._id}`,
                             { headers: token ? { Authorization: `Bearer ${token}` } : {} }
                         );
 
@@ -171,7 +171,7 @@ export default function CoursePlayerPage() {
     };
 
     const fetchLessonResources = async (lessonId: string) => {
-        const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001';
+        const API_BASE = process.env.NEXT_PUBLIC_API_URL;
         try {
             const token = localStorage.getItem('token');
             const response = await fetch(`${API_BASE}/api/v1/resources/lesson/${lessonId}`,
@@ -749,7 +749,11 @@ export default function CoursePlayerPage() {
                                                             </div>
                                                         </div>
                                                         <a
-                                                            href={resource.url ? `${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001'}${resource.url}` : '#'}
+                                                            href={
+                                                                resource.url
+                                                                    ? `${process.env.NEXT_PUBLIC_API_URL}${resource.url}`
+                                                                    : '#'
+                                                            }
                                                             target="_blank"
                                                             rel="noopener noreferrer"
                                                             className="btn btn-primary flex items-center gap-2"

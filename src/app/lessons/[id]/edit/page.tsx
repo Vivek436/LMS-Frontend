@@ -58,7 +58,7 @@ export default function LessonEditPage() {
             const formData = new FormData();
             formData.append('file', file);
 
-            const response = await fetch('http://localhost:3001/api/v1/resources/upload', {
+            const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/resources/upload`, {
                 method: 'POST',
                 body: formData,
             });
@@ -249,7 +249,11 @@ export default function LessonEditPage() {
                                     </div>
                                     <div className="flex gap-2">
                                         <a
-                                            href={`http://localhost:3001${resource.url}`}
+                                            href={
+                                                resource.url
+                                                    ? `${process.env.NEXT_PUBLIC_API_URL?.replace('/api/v1', '')}${resource.url}`
+                                                    : '#'
+                                            }
                                             target="_blank"
                                             rel="noopener noreferrer"
                                             className="btn btn-secondary btn-sm"
