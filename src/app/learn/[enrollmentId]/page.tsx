@@ -470,11 +470,12 @@ export default function CoursePlayerPage() {
     const progressPercentage = enrollment?.progressPercent ?? calculateProgress();
 
     return (
-        <div className="min-h-screen bg-gray-50">
+        // <div className="min-h-screen bg-gray-50">
+        <div className="min-h-screen w-full overflow-x-hidden bg-gray-50">
             {/* Header */}
             <div className="bg-white border-b sticky top-0 z-10">
                 <div className="container mx-auto px-4 py-4">
-                    <div className="flex items-center justify-between">
+                    {/* <div className="flex items-center justify-between">
                         <div className="flex items-center gap-4">
                             <Link href="/learn">
                                 <Button variant="secondary" size="sm">
@@ -497,6 +498,38 @@ export default function CoursePlayerPage() {
                                 } Lessons
                             </span>
                         </div>
+                    </div> */}
+                    <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                        <div className="flex min-w-0 items-center gap-2 sm:gap-4">
+                            <Link href="/learn" className="flex-shrink-0">
+                                <Button variant="secondary" size="sm">
+                                    <ArrowLeft className="w-4 h-4 mr-2" />
+                                    Back
+                                </Button>
+                            </Link>
+
+                            <div className="min-w-0">
+                                <h1 className="text-lg sm:text-xl font-bold truncate">
+                                    {courseTitle}
+                                </h1>
+                                <p className="text-sm text-gray-600">
+                                    {progressPercentage}% Complete
+                                </p>
+                            </div>
+                        </div>
+
+                        <div className="flex items-center gap-2 text-sm">
+                            <Award className="w-5 h-5 text-yellow-500 flex-shrink-0" />
+                            <span className="font-medium">
+                                {enrollment?.lessonsCompleted || 0} / {
+                                    sections.reduce(
+                                        (acc, section) =>
+                                            acc + (lessons[section._id]?.length || 0),
+                                        0
+                                    )
+                                } Lessons
+                            </span>
+                        </div>
                     </div>
                     <div className="mt-3">
                         <div className="w-full bg-gray-200 rounded-full h-2">
@@ -509,10 +542,13 @@ export default function CoursePlayerPage() {
                 </div>
             </div>
 
-            <div className="container mx-auto px-4 py-6">
-                <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            {/* <div className="container mx-auto px-4 py-6"> */}
+            <div className="container mx-auto w-full px-3 py-4 sm:px-4 sm:py-6">
+                {/* <div className="grid grid-cols-1 lg:grid-cols-3 gap-6"> */}
+                <div className="grid min-w-0 grid-cols-1 gap-4 sm:gap-6 lg:grid-cols-3">
                     {/* Course Content Sidebar */}
-                    <div className="lg:col-span-1">
+                    {/* <div className="lg:col-span-1"> */}
+                    <div className="min-w-0 lg:col-span-1">
                         <Card>
                             <CardContent className="p-4">
                                 <h2 className="text-lg font-bold mb-4 flex items-center gap-2">
@@ -595,7 +631,8 @@ export default function CoursePlayerPage() {
                     </div>
 
                     {/* Lesson Player */}
-                    <div className="lg:col-span-2 space-y-6">
+                    {/* <div className="lg:col-span-2 space-y-6"> */}
+                    <div className="min-w-0 space-y-4 sm:space-y-6 lg:col-span-2">
                         {!currentLesson ? (
                             <Card>
                                 <CardContent className="text-center py-12">
@@ -607,9 +644,13 @@ export default function CoursePlayerPage() {
                             <>
                                 {/* Video/Content Player */}
                                 <Card>
-                                    <CardContent className="p-6">
+                                    {/* <CardContent className="p-6"> */}
+                                    <CardContent className="p-4 sm:p-6">
                                         <div className="mb-4">
-                                            <h2 className="text-2xl font-bold mb-2">{currentLesson.title}</h2>
+                                            {/* <h2 className="text-2xl font-bold mb-2">{currentLesson.title}</h2> */}
+                                            <h2 className="text-xl sm:text-2xl font-bold mb-2 break-words">
+                                                {currentLesson.title}
+                                            </h2>
                                             <div className="flex items-center gap-4 text-sm text-gray-600">
                                                 <span className="flex items-center gap-1">
                                                     <Clock className="w-4 h-4" />
@@ -675,7 +716,7 @@ export default function CoursePlayerPage() {
                                         )}
 
                                         {/* Navigation Buttons */}
-                                        <div className="flex items-center justify-between pt-6 border-t">
+                                        {/* <div className="flex items-center justify-between pt-6 border-t">
                                             <Button
                                                 variant="secondary"
                                                 onClick={goToPreviousLesson}
@@ -710,6 +751,45 @@ export default function CoursePlayerPage() {
                                                 Next
                                                 <PlayCircle className="w-4 h-4" />
                                             </Button>
+                                        </div> */}
+                                        <div className="flex flex-col gap-3 pt-6 border-t sm:flex-row sm:items-center sm:justify-between">
+                                            <Button
+                                                variant="secondary"
+                                                onClick={goToPreviousLesson}
+                                                className="w-full sm:w-auto flex items-center justify-center gap-2"
+                                            >
+                                                <ArrowLeft className="w-4 h-4" />
+                                                Previous
+                                            </Button>
+
+                                            <Button
+                                                onClick={markAsComplete}
+                                                disabled={isLessonCompleted(currentLesson._id)}
+                                                className={`w-full sm:w-auto flex items-center justify-center gap-2 ${isLessonCompleted(currentLesson._id)
+                                                    ? 'bg-green-600 hover:bg-green-700'
+                                                    : 'bg-primary-600 hover:bg-primary-700'
+                                                    }`}
+                                            >
+                                                {isLessonCompleted(currentLesson._id) ? (
+                                                    <>
+                                                        <CheckCircle className="w-5 h-5" />
+                                                        Completed
+                                                    </>
+                                                ) : (
+                                                    <>
+                                                        <CheckCircle className="w-5 h-5" />
+                                                        Mark Complete
+                                                    </>
+                                                )}
+                                            </Button>
+
+                                            <Button
+                                                onClick={goToNextLesson}
+                                                className="w-full sm:w-auto flex items-center justify-center gap-2"
+                                            >
+                                                Next
+                                                <PlayCircle className="w-4 h-4" />
+                                            </Button>
                                         </div>
                                     </CardContent>
                                 </Card>
@@ -717,7 +797,8 @@ export default function CoursePlayerPage() {
                                 {/* Resources */}
                                 {resources.length > 0 && (
                                     <Card>
-                                        <CardContent className="p-6">
+                                        {/* <CardContent className="p-6"> */}
+                                        <CardContent className="p-4 sm:p-6">
                                             <div className="flex items-center gap-2 mb-4">
                                                 <FileText className="w-5 h-5 text-primary-600" />
                                                 <h3 className="text-xl font-bold">Downloadable Resources</h3>
@@ -728,14 +809,18 @@ export default function CoursePlayerPage() {
                                                 {resources.map((resource: any) => (
                                                     <div
                                                         key={resource._id}
-                                                        className="flex items-center justify-between p-4 bg-gradient-to-r from-gray-50 to-white border border-gray-200 rounded-lg hover:shadow-md transition-shadow"
+                                                        className="flex flex-col gap-3 p-4 bg-gradient-to-r from-gray-50 to-white border border-gray-200 rounded-lg hover:shadow-md transition-shadow sm:flex-row sm:items-center sm:justify-between"
                                                     >
-                                                        <div className="flex items-center gap-4">
+                                                        {/* <div className="flex items-center gap-4"> */}
+                                                        <div className="flex min-w-0 items-center gap-3 sm:gap-4">
                                                             <div className="w-12 h-12 bg-gradient-to-br from-primary-500 to-primary-600 rounded-lg flex items-center justify-center shadow-sm">
                                                                 <FileText className="w-6 h-6 text-white" />
                                                             </div>
                                                             <div>
-                                                                <p className="font-semibold text-gray-900">{resource.title}</p>
+                                                                {/* <p className="font-semibold text-gray-900">{resource.title}</p> */}
+                                                                <p className="font-semibold text-gray-900 break-words">
+                                                                    {resource.title}
+                                                                </p>
                                                                 <div className="flex items-center gap-3 mt-1">
                                                                     <Badge variant="default" className="text-xs capitalize">
                                                                         {resource.type}
@@ -749,14 +834,10 @@ export default function CoursePlayerPage() {
                                                             </div>
                                                         </div>
                                                         <a
-                                                            href={
-                                                                resource.url
-                                                                    ? `${process.env.NEXT_PUBLIC_API_URL}${resource.url}`
-                                                                    : '#'
-                                                            }
+                                                            href={resource.url ? `${process.env.NEXT_PUBLIC_API_URL}${resource.url}` : '#'}
                                                             target="_blank"
                                                             rel="noopener noreferrer"
-                                                            className="btn btn-primary flex items-center gap-2"
+                                                            className="btn btn-primary flex w-full items-center justify-center gap-2 sm:w-auto"
                                                         >
                                                             <Download className="w-4 h-4" />
                                                             Download
